@@ -1,0 +1,31 @@
+{
+ "generated": "2026-12-06T20:48:15.301Z",
+ "records": 1440,
+ "by_kind": {
+  "exclusion": 128,
+  "carrier": 533,
+  "property": 779
+ },
+ "clock_rows": 9,
+ "sources": {
+  "exclusions": {
+   "file": "awards-after-exclusion.json",
+   "generated": "2026-12-06T19:58:39.448Z",
+   "is_floor": true
+  },
+  "oos": {
+   "file": "interstate-after-order.json",
+   "generated": "2026-12-06T20:13:58.726Z",
+   "is_floor": false
+  },
+  "hud": {
+   "file": "failing-assisted.json",
+   "generated": "2026-12-06T18:43:54Z",
+   "is_floor": false
+  }
+ },
+ "bytes": {
+  "records_json": 1117832,
+  "index_html": 7728
+ }
+}

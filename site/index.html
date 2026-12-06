@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Federal Exposure Record - look up a UEI, USDOT or HUD property</title>
+<meta name="description" content="Three federal records joined against themselves: contractors excluded while still receiving orders, carriers inspected interstate under a live out-of-service order, and assisted properties failing HUD's own inspection while the subsidy continues.">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--dim:#8b949e;--line:#30363d;--accent:#4FA8E0;--warn:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:36px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.lede{color:var(--dim);margin:0 0 24px}
+input[type=search]{width:100%;padding:12px 14px;background:#161b22;border:1px solid var(--line);border-radius:6px;color:var(--fg);font:inherit}
+input[type=search]:focus{outline:none;border-color:var(--accent)}
+.hint{color:var(--dim);font-size:13px;margin:8px 0 0}
+.rec{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:12px 0;background:#10151c}
+.rec h3{margin:0 0 2px;font-size:15px}
+.rec .sub,.rec .dates{color:var(--dim);font-size:13px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--dim);margin-right:6px}
+table{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:13px}
+td{padding:3px 0;vertical-align:top}
+td:first-child{color:var(--dim);padding-right:14px;white-space:nowrap}
+.caveat{color:var(--warn);font-size:12px;margin:10px 0 0;border-left:2px solid var(--warn);padding-left:10px}
+.epa{border-color:var(--warn)}
+.clock td{border-bottom:1px solid var(--line);padding:5px 10px 5px 0;white-space:nowrap;color:var(--fg)}
+.clock th{text-align:left;color:var(--dim);font-weight:400;padding:0 10px 5px 0;font-size:12px}
+.foot{color:var(--dim);font-size:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+code{background:#161b22;padding:1px 5px;border-radius:4px}
+</style>
+</head><body><div class="wrap">
+
+<h1>Federal Exposure Record</h1>
+<p class="lede">Three federal datasets, joined against themselves on the identifier the
+agency already publishes. Type a UEI, a USDOT number, a HUD property id, or a
+company name.</p>
+
+<input type="search" id="q" placeholder="VZLQJKQB5JJ5    4321756    Jaynoon    Millennia" autocomplete="off" autofocus>
+<p class="hint">1440 records &middot;
+128 excluded entities &middot;
+533 carriers &middot;
+779 assisted properties.
+Nothing here is an accusation - every record shows what the agency published, with its own caveat.</p>
+
+<div id="results"></div>
+
+<h2>The daily clock</h2>
+<p class="lede">The agencies publish current state, not history. A row removed from a
+federal list leaves no trace anywhere. This records each roster daily,
+hash-chained, so departures are observable after the fact.</p>
+<table class="clock"><thead><tr><th>recorded</th><th>roster</th><th>size</th><th>delta</th><th>added</th><th>removed</th><th>hash</th></tr></thead>
+<tbody><tr><td>2026-12-06 20:42</td><td>hud_failing</td><td>779</td><td>+0</td><td>0</td><td>0</td><td><code>ce5a3f42ab30abad</code></td></tr><tr><td>2026-12-06 20:42</td><td>oos_orders</td><td>15554</td><td>+0</td><td>0</td><td>0</td><td><code>6ca9eb198df8086f</code></td></tr><tr><td>2026-12-06 20:42</td><td>exclusions</td><td>6762</td><td>+0</td><td>0</td><td>0</td><td><code>8f1db84aefff6638</code></td></tr><tr><td>2026-12-06 20:41</td><td>hud_failing</td><td>779</td><td>+0</td><td>0</td><td>0</td><td><code>9469ed43dc9f3942</code></td></tr><tr><td>2026-12-06 20:41</td><td>oos_orders</td><td>15554</td><td>+0</td><td>0</td><td>0</td><td><code>54653f9eec583b12</code></td></tr><tr><td>2026-12-06 20:41</td><td>exclusions</td><td>6762</td><td>+0</td><td>0</td><td>0</td><td><code>54116cc16524a244</code></td></tr><tr><td>2026-12-06 20:41</td><td>hud_failing</td><td>779</td><td>first</td><td>0</td><td>0</td><td><code>920fbc54ebfd2fc2</code></td></tr><tr><td>2026-12-06 20:41</td><td>oos_orders</td><td>15554</td><td>first</td><td>0</td><td>0</td><td><code>73284a737e621063</code></td></tr><tr><td>2026-12-06 20:41</td><td>exclusions</td><td>6762</td><td>first</td><td>0</td><td>0</td><td><code>255450ebb2f373c8</code></td></tr></tbody></table>
+
+<h2>What this is not</h2>
+<p class="lede">
+No accusation, no risk score, no ranking. There is no computed number anywhere on
+this page - a score invented here would be the only unsourced figure on the site.<br>
+Contract data is FPDS-NG, which carries <strong>contracts only</strong>: no grants, no loans.<br>
+EPA facility listings bar work at a named facility, not the entity, and are excluded from every total.<br>
+HUD suppresses small resident counts; suppressed is shown as SUPPRESSED and never as zero.<br>
+Each dataset reports whether it is a floor rather than a total.
+</p>
+
+<div class="foot">
+Sources: SAM.gov exclusions &middot; FPDS-NG &middot; FMCSA MCMIS &middot; HUD Multifamily Assisted.
+All US federal public records, pulled with no API key.<br>
+Code and data: <a href="https://github.com/StillOSdev/federal-exclusion-awards">federal-exclusion-awards</a> &middot;
+<a href="https://github.com/StillOSdev/interstate-after-out-of-service">interstate-after-out-of-service</a> &middot;
+<a href="https://github.com/StillOSdev/failing-assisted-housing">failing-assisted-housing</a>.
+Every number in those repos is re-asserted against its shipped data by <code>npm run verify</code>.
+</div>
+</div>
+<script>
+const Q = document.getElementById('q'), R = document.getElementById('results');
+let RECS = null;
+fetch('records.json').then(r => r.json()).then(j => { RECS = j.records; run(); });
+function render(list) {
+  if (!list.length) { R.innerHTML = '<p class="hint">No record with that identifier or name. An absence here is not a clearance - these three lists are not every federal list.</p>'; return; }
+  R.innerHTML = list.slice(0, 40).map(card).join('');
+}
+function card(r) {
+  const facts = r.facts.filter(f => f[1] !== null && f[1] !== undefined && f[1] !== '')
+    .map(f => '<tr><td>' + h(f[0]) + '</td><td>' + h(f[1]) + '</td></tr>').join('');
+  const det = (r.detail || []).length ? '<table>' + r.detail.map(d =>
+    '<tr><td>' + h(d.date) + '</td><td>' + h(d.piid) + (d.mod && d.mod !== '0' ? ' mod ' + h(d.mod) : '') +
+    ' &middot; $' + h(d.usd) + ' &middot; ' + h(d.buyer || '') + ' &middot; <span class="tag">' + h(d.control) + '</span>' +
+    (d.reversed_on ? ' reversed ' + h(d.reversed_on) : '') +
+    '<br><span class="sub">' + h(d.description) + '</span></td></tr>').join('') + '</table>' : '';
+  return '<div class="rec' + (r.epa_facility_listing ? ' epa' : '') + '"><h3>' + h(r.name || '(unnamed)') + '</h3>' +
+    '<div class="sub"><span class="tag">' + h(r.id_label) + ' ' + h(r.id) + '</span>' + h(r.sub) + '</div>' +
+    '<div class="dates">' + h(r.dates) + '</div><table>' + facts + '</table>' + det +
+    '<p class="caveat">' + h(r.caveat) + '</p></div>';
+}
+function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function run() {
+  if (!RECS) return;
+  const q = Q.value.trim().toLowerCase();
+  if (!q) { R.innerHTML = '<p class="hint">Enter an identifier or a name above.</p>'; return; }
+  render(RECS.filter(r => String(r.id).toLowerCase().includes(q) || String(r.name || '').toLowerCase().includes(q)));
+}
+Q.addEventListener('input', run);
+</script>
+</body></html>
