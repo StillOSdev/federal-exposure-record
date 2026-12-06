@@ -1,16 +1,71 @@
 name: ci
+
+# This repo renders three datasets it does not own. On the box they are sibling
+# directories; in CI they do not exist, so the first run failed with NO_INPUT.
+#
+# That refusal is CORRECT and is not being worked around. The build is supposed
+# to refuse rather than publish an empty record about a named third party, and
+# the last step below asserts exactly that. The fix is to give CI the real
+# inputs: the three source repos are public, so they are checked out into the
+# paths the build already expects.
+#
+# Checking out the real upstreams also makes this a genuine integration test -
+# if a source repo renames its dataset file, this build goes red instead of the
+# site silently shedding a third of its records.
 on:
   push:
   pull_request:
+  schedule:
+    - cron: '17 12 * * 3'   # weekly, so a renamed upstream file still fails
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: federal-exposure-record
+
+      - uses: actions/checkout@v4
+        with:
+          repository: StillOSdev/federal-exclusion-awards
+          path: federal-exclusion-awards
+      - uses: actions/checkout@v4
+        with:
+          repository: StillOSdev/interstate-after-out-of-service
+          path: interstate-after-out-of-service
+      - uses: actions/checkout@v4
+        with:
+          repository: StillOSdev/failing-assisted-housing
+          path: failing-assisted-housing
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: build the site from the shipped datasets
+
+      # The clock ledger lives on the recording box and is in no repo, so CI
+      # has none. CLOCK_DIR points at a deliberately absent path, which proves
+      # the build degrades rather than inventing a chain it cannot read.
+      - name: build the site from the three real upstream datasets
         run: npm run build
+        working-directory: federal-exposure-record
+        env:
+          DATA_ROOT: ${{ github.workspace }}
+          CLOCK_DIR: ${{ github.workspace }}/no-clock-in-ci
+
       - name: the rendered pages carry no verdict language and every caveat
         run: npm test
+        working-directory: federal-exposure-record
+
+      - name: an unreadable dataset must REFUSE to build, never render empty
+        run: |
+          set +e
+          DATA_ROOT="${{ github.workspace }}/nothing-here" npm run build
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            echo "NEGATIVE CONTROL FAILED: the build succeeded with no input"
+            exit 1
+          fi
+          echo "negative control OK: refused with exit $code"
+        working-directory: federal-exposure-record
