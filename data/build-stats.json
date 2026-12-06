@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-06T20:51:04.507Z",
- "records": 1440,
+ "generated": "2026-12-06T22:42:07.275Z",
+ "records": 1450,
  "by_kind": {
-  "exclusion": 128,
+  "exclusion": 138,
   "carrier": 533,
   "property": 779
  },
- "clock_rows": 9,
+ "clock_rows": 13,
  "sources": {
   "exclusions": {
    "file": "awards-after-exclusion.json",
-   "generated": "2026-12-06T19:58:39.448Z",
+   "generated": "2026-12-06T21:30:17.578Z",
    "is_floor": true
   },
   "oos": {
@@ -25,7 +25,7 @@
   }
  },
  "bytes": {
-  "records_json": 1117832,
-  "index_html": 7728
+  "records_json": 1125049,
+  "index_html": 8277
  }
 }
